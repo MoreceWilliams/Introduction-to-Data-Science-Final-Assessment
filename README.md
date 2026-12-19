@@ -52,25 +52,25 @@
   * **TV Show Seasons:** Mean `1.76 seasons` | Median `1.00 season` | Mode `1.00 season` | Std Dev `1.58 seasons` | Min `1` | Max `17 seasons` (*Grey's Anatomy*, $Z = +9.63$).
   * **Release-to-Netflix Lag:** Mean `4.69 years` | Median `1.00 year` | Mode `0.00 years` | Max `93 years` (*Pioneers: First Women Filmmakers*, 1925 archival anthology added in 2018).
 
-# Step-by-Step Manual Cleaning Guide
+### Step-by-Step Manual Cleaning Guide
 
-## 1. Duplicate the Raw Sheet
+### 1. Duplicate the Raw Sheet
 - Right-click **Raw Data** → **Move or Copy** → check **Create a copy** → rename it **Cleaned Data**.
 
-## 2. Fix the Misaligned `rating` / `duration` Bug (3 Rows)
+### 2. Fix the Misaligned `rating` / `duration` Bug (3 Rows)
 - Turn on **Data → Filter** (`Ctrl + Shift + L`).
 - Filter `rating` (Column I) by typing `min` in the search box (`66 min`, `74 min`, `84 min`).
 - Copy those three values into their blank `duration` cells (Column J: rows `s5542`, `s5795`, `s5814`), then replace those three `rating` cells with `NR`. Clear the filter.
 
-## 3. Remove Duplicate Titles (3 Rows)
+### 3. Remove Duplicate Titles (3 Rows)
 - Select the entire table → go to **Data → Remove Duplicates**.
 - Click **Unselect All**, check only `title` and `type`, and click **OK** (removes 3 duplicate entries: `15-Aug`, `22-Jul`, `Feb-09`, leaving 8,804 rows).
 
-## 4. Trim Leading/Trailing Spaces (88 Rows in `date_added`)
+### 4. Trim Leading/Trailing Spaces (88 Rows in `date_added`)
 - Insert a temporary helper column next to `date_added` (Column G) and enter `=TRIM(G2)`.
 - Fill down to row `8804`, copy the helper column, **Paste Values** (`Ctrl + Shift + V`) back over Column G, and delete the helper column.
 
-## 5. Standardize Missing Categorical Values
+### 5. Standardize Missing Categorical Values
 - Filter each column for `(Blanks)` and fill down standardized labels:
   - `director` (Col D) → `Unknown`
   - `cast` (Col E) → `Not Listed`
@@ -78,10 +78,10 @@
   - `rating` (Col I) → `NR`
 - Leave the 10 blank `date_added` cells empty so date formulas handle them cleanly.
 
-## 6. Format `date_added` as Dates
+### 6. Format `date_added` as Dates
 - Select Column G → press `Ctrl + 1` → choose **Date** (`YYYY-MM-DD`). *(If any text dates remain unparsed, run **Data → Text to Columns → Finish** on Column G.)*
 
-## 7. Add the 4 Dynamic Calculated Columns (Columns M–P)
+### 7. Add the 4 Dynamic Calculated Columns (Columns M–P)
 - **Col M (`Added_Year`):** `=IF(ISBLANK(G2), "", YEAR(G2))`
 - **Col N (`Release_to_Netflix_Lag`):** `=IF(M2="", "", MAX(0, M2-H2))`
 - **Col O (`Duration_Numeric`):** `=VALUE(LEFT(J2, FIND(" ", J2)-1))`
