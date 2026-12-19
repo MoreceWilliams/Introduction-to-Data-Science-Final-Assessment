@@ -98,7 +98,24 @@
   * **Country Production Split (`INNER JOIN`, `HAVING`):** United States (`3,688` titles; `74.6%` Movies), India (`1,045` titles; `92.0%` Movies), and the UK (`806` titles; `66.3%` Movies) lead total volume, while South Korea (`26.4%` Movies / `73.6%` TV) and Japan (`37.4%` Movies / `62.6%` TV) specialize in serialized television.
   * **3-Table Join (`titles` + `title_countries` + `title_genres`):** U.S. `Dramas` (`495` titles; `6.12 yrs` avg lag) and `Independent Movies` (`316` titles; `4.37 yrs` avg lag) lead `Adults (17+)` catalog volume, followed internationally by India `International Movies` (`215` titles; `3.90 yrs` avg lag).
 
-<img src="query%201.png" alt="Query 1" width="700" />
+##### Query 1: Catalog Shift Over Time (SELECT, WHERE, GROUP BY, ORDER BY)
+  <img src="query%201.png" alt="Query 1" width="700" />
+
+##### Query 2: Target Audience & Maturity Ratings (GROUP BY, HAVING, Aggregations)
+  <img src="query%202.png" alt="Query 2" width="700" />
+  
+##### Query 3 (Multi-Table JOIN #1): Top 10 Producing Countries & Movie-to-TV Share  
+  <img src="query%203.png" alt="Query 3" width="700" />
+
+##### Query 4 (Multi-Table JOIN #2): Top Genres & Duration Benchmarks (HAVING COUNT >= 200)
+  <img src="query%204.png" alt="Query 4" width="700" />
+  
+#####Query 5 (3-Table JOIN): Adult-Targeted (17+) Content by Country & Genre  
+  <img src="query%205.png" alt="Query 5" width="700" />
+  
+##### Query 6 (Oldest Licensed Catalog Titles with Long Release Lag - WHERE, ORDER BY) 
+  <img src="query%206.png" alt="Query 6" width="700" />
+
 
 
 ---
